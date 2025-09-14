@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arti'connect - La plateforme qui connecte artisans et clients</title>
+    <style>
+        /* Styles CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex; /* Utilisation de flexbox pour centrer le contenu */
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%; /* S'assure que le container prend toute la largeur disponible */
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            display: none; /* Masqué par défaut */
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        .login-section {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .btn-client {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .btn-artisan {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+        
+        .page {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            min-height: 80vh; /* S'assurer que les pages ont une hauteur minimale */
+            display: flex; /* Utilisation de flexbox pour la page home-page */
+            flex-direction: column;
+            justify-content: center; /* Centrer le contenu de la page d'accueil */
+        }
+        
+        #home-page {
+            display: flex; /* Assurer que la page d'accueil est initialement visible */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .dashboard-title {
+            font-size: 2em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .logout-btn {
+            background: #dc3545;
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+        
+        .card p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background: rgba(102, 126, 234, 0.1);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .content-area {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-input[type="file"] {
+            padding: 12px 0;
+            border: none;
+        }
+        
+        .projet-item, .demande-item {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease;
+        }
+        
+        .projet-item:hover, .demande-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .projet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .projet-titre {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .statut-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .statut-publiee { background: #d4edda; color: #155724; }
+        .statut-expresse { background: #fff3cd; color: #856404; }
+        .statut-acceptee { background: #d1ecf1; color: #0c5460; }
+        .statut-terminee { background: #f8d7da; color: #721c24; }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            overflow-y: auto; /* Permet le scroll si le contenu est trop grand */
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh; /* Ajusté pour éviter le dépassement */
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1001;
+            opacity: 0;
+            transform: translateX(300px);
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .toast.error {
+            background: #dc3545;
+        }
+        
+        .toast.info {
+            background: #17a2b8;
+        }
+        
+        .publication-options {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .note-etoiles {
+            color: #ffc107;
+            font-size: 1.5em;
+        }
+        
+        .note-etoiles-detail {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header { padding: 20px; }
+            .logo { font-size: 2em; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .dashboard-header { flex-direction: column; text-align: center; }
+            .tabs { justify-content: center; }
+            .publication-options { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="home-page" class="page">
+            <div style="text-align: center; padding: 50px 20px; background: rgba(255, 255, 255, 0.9); border-radius: 20px;">
+                <h1 style="font-size: 3em; color: #667eea; margin-bottom: 20px;">🔨 Arti'connect</h1>
+                <p style="font-size: 1.5em; color: #555; max-width: 800px; margin: 0 auto 40px;">
+                    La plateforme qui connecte clients et artisans qualifiés pour tous vos projets de rénovation et de construction.
+                </p>
+                <div class="login-section">
+                    <button class="btn btn-client" onclick="showPage('client-dashboard')">👤 Espace Client</button>
+                    <button class="btn btn-artisan" onclick="showPage('artisan-dashboard')">🔨 Espace Artisan</button>
+                </div>
+            </div>
+            
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #ddd;">
+
+            <div style="background: white; padding: 30px; border-radius: 20px; text-align: center; margin-bottom: 30px;">
+                <h2 style="font-size: 2em; color: #333; margin-bottom: 20px;">Comment ça marche ?</h2>
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 20px;">
+                    <div style="max-width: 300px;">
+                        <img src="https://via.placeholder.com/100/667eea/FFFFFF?text=1" alt="Étape 1" style="border-radius: 50%; margin-bottom: 15px;">
+                        <h3 style="color: #667eea; margin-bottom: 10px;">1. Décrivez votre projet</h3>
+                        <p style="color: #666;">En quelques minutes, publiez votre demande de travaux en détaillant vos besoins.</p>
+                    </div>
+                    <div style="max-width: 300px;">
+                        <img src="https://via.placeholder.com/100/764ba2/FFFFFF?text=2" alt="Étape 2" style="border-radius: 50%; margin-bottom: 15px;">
+                        <h3 style="color: #764ba2; margin-bottom: 10px;">2. Recevez des devis</h3>
+                        <p style="color: #666;">Des artisans qualifiés près de chez vous vous envoient leurs propositions et devis.</p>
+                    </div>
+                    <div style="max-width: 300px;">
+                        <img src="https://via.placeholder.com/100/f093fb/FFFFFF?text=3" alt="Étape 3" style="border-radius: 50%; margin-bottom: 15px;">
+                        <h3 style="color: #f093fb; margin-bottom: 10px;">3. Choisissez le meilleur</h3>
+                        <p style="color: #666;">Discutez avec les artisans, comparez les offres et choisissez le bon professionnel pour votre projet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="client-dashboard" class="page">
+            <div class="dashboard-header">
+                <div class="dashboard-title">👤 Tableau de Bord Client</div>
+                <div class="user-info">
+                    <span>👋 Bienvenue, <strong>Marie Dupont</strong></span>
+                    <button class="btn logout-btn" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="card">
+                    <h3 id="client-projets-actifs">3</h3>
+                    <p>Projets actifs</p>
+                </div>
+                <div class="card">
+                    <h3>12</h3>
+                    <p>Devis reçus</p>
+                </div>
+                <div class="card">
+                    <h3>8</h3>
+                    <p>Artisans contactés</p>
+                </div>
+                <div class="card">
+                    <h3>4.8/5</h3>
+                    <p>Note moyenne</p>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('publier', 'client')">📝 Publier un projet</button>
+                <button class="tab" onclick="showTab('historique-client', 'client')">📊 Mes projets</button>
+                <button class="tab" onclick="showTab('messages-client', 'client')">💬 Messages</button>
+                <button class="tab" onclick="showTab('profil-client', 'client')">⚙️ Mon profil</button>
+                <button class="tab" onclick="showTab('documents-client', 'client')">📂 Mes documents</button>
+                <button class="tab" onclick="showTab('avis-client', 'client')">⭐ Avis</button>
+            </div>
+            
+            <div class="content-area" id="content-area-client">
+                </div>
+        </div>
+
+        <div id="artisan-dashboard" class="page">
+            <div class="dashboard-header">
+                <div class="dashboard-title">🔨 Tableau de Bord Artisan</div>
+                <div class="user-info">
+                    <span>👋 Bienvenue, <strong>Pierre Martin</strong></span>
+                    <button class="btn logout-btn" onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card">
+                    <h3>15</h3>
+                    <p>Projets disponibles</p>
+                </div>
+                <div class="card">
+                    <h3>8</h3>
+                    <p>Devis envoyés</p>
+                </div>
+                <div class="card">
+                    <h3>5</h3>
+                    <p>Projets acceptés</p>
+                </div>
+                <div class="card">
+                    <h3>4.9/5</h3>
+                    <p>Note moyenne</p>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('demandes', 'artisan')">🔍 Demandes disponibles</button>
+                <button class="tab" onclick="showTab('mes-devis', 'artisan')">📋 Mes devis</button>
+                <button class="tab" onclick="showTab('messages-artisan', 'artisan')">💬 Messages</button>
+                <button class="tab" onclick="showTab('profil-artisan', 'artisan')">⚙️ Mon profil</button>
+                <button class="tab" onclick="showTab('documents-artisan', 'artisan')">📂 Mes documents</button>
+                <button class="tab" onclick="showTab('calendrier-artisan', 'artisan')">🗓️ Calendrier</button>
+                <button class="tab" onclick="showTab('finance-artisan', 'artisan')">💰 Finance</button>
+                <button class="tab" onclick="showTab('carte-artisan', 'artisan')">🗺️ Carte</button>
+            </div>
+
+            <div class="content-area" id="content-area-artisan">
+                </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body">
+                </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        // Base de données simulée
+        const articonnectDB = {
+            currentUser: null,
+            clients: [
+                { id: 1, nom: "Marie Dupont", email: "marie@email.com", ville: "Paris", phone: "06 12 34 56 78" }
+            ],
+            artisans: [
+                { id: 1, nom: "Pierre Martin", metier: "Plombier", ville: "Lyon", note: 4.9, certifie: true }
+            ],
+            projetsClients: [
+                {
+                    id: 1,
+                    reference: "AC-001",
+                    titre: "Réparation fuite cuisine",
+                    type: "Plomberie",
+                    ville: "Paris",
+                    description: "Fuite sous l'évier de la cuisine...",
+                    statut: "PUBLIÉE",
+                    typePublication: "standard",
+                    prix: "10€",
+                    datePublication: "14/09/2025",
+                    dateExpiration: "14/10/2025",
+                    devisRecus: 3,
+                    vues: 12
+                }
+            ],
+            demandesDisponibles: [
+                {
+                    id: 1,
+                    titre: "Installation salle de bain",
+                    type: "Plomberie",
+                    ville: "Lyon",
+                    description: "Rénovation complète d'une salle de bain...",
+                    budget: "5000-8000€",
+                    client: "Marie Dupont",
+                    datePublication: "13/09/2025",
+                    priorite: false
+                },
+                {
+                    id: 2,
+                    titre: "Peinture chambre enfant",
+                    type: "Peinture",
+                    ville: "Villeurbanne",
+                    description: "Peindre une chambre de 12m2...",
+                    budget: "300-500€",
+                    client: "Jean Valjean",
+                    datePublication: "14/09/2025",
+                    priorite: false
+                }
+            ],
+            avis: [
+                {
+                    id: 1,
+                    auteur: "Client C",
+                    cible: "Pierre Martin",
+                    note: 5,
+                    commentaire: "Travail impeccable, Pierre a été très professionnel et rapide pour la réparation de ma fuite."
+                },
+                {
+                    id: 2,
+                    auteur: "Client D",
+                    cible: "Pierre Martin",
+                    note: 4,
+                    commentaire: "Bon artisan, a fait le travail mais a mis un peu de temps à arriver. Le résultat est là."
+                }
+            ]
+        };
+
+        // Fonctions de gestion de page
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none'; // Masque toutes les pages
+            });
+            const currentPage = document.getElementById(pageName);
+            if (currentPage) {
+                currentPage.style.display = 'flex'; // Affiche la page demandée en tant que flex
+            }
+
+            if (pageName === 'home-page') {
+                document.querySelector('.header').style.display = 'none';
+            } else {
+                // Initialisation des tableaux de bord lors de la navigation
+                if (pageName === 'client-dashboard') {
+                    articonnectDB.currentUser = { type: 'client', data: articonnectDB.clients[0] };
+                    showTab('publier', 'client'); // Affiche l'onglet par défaut pour le client
+                } else if (pageName === 'artisan-dashboard') {
+                    articonnectDB.currentUser = { type: 'artisan', data: articonnectDB.artisans[0] };
+                    showTab('demandes', 'artisan'); // Affiche l'onglet par défaut pour l'artisan
+                }
+                showToast(`Connexion réussie ! Bienvenue ${articonnectDB.currentUser.data.nom} 👋`);
+            }
+        }
+
+        function logout() {
+            articonnectDB.currentUser = null;
+            showPage('home-page');
+            showToast('Déconnexion réussie ! À bientôt 👋');
+        }
+
+        // Gestion des onglets
+        function showTab(tabName, userType) {
+            document.querySelectorAll('.tabs .tab').forEach(tab => tab.classList.remove('active'));
+            const activeTabButton = document.querySelector(`.tabs .tab[onclick="showTab('${tabName}', '${userType}')"]`);
+            if (activeTabButton) {
+                activeTabButton.classList.add('active');
+            }
+
+            const contentAreaId = userType === 'client' ? 'content-area-client' : 'content-area-artisan';
+            const contentArea = document.getElementById(contentAreaId);
+            if (!contentArea) {
+                console.error(`Content area not found: ${contentAreaId}`);
+                return;
+            }
+
+            // Charger le contenu de l'onglet
+            switch(tabName) {
+                case 'publier':
+                    showPublierProjet();
+                    break;
+                case 'historique-client':
+                    showHistoriqueClient();
+                    break;
+                case 'messages-client':
+                    showMessagesClient();
+                    break;
+                case 'profil-client':
+                    showProfilClient();
+                    break;
+                case 'documents-client':
+                    showDocumentsClient();
+                    break;
+                case 'avis-client':
+                    showAvisClient();
+                    break;
+                case 'demandes':
+                    showDemandesDisponibles();
+                    break;
+                case 'mes-devis':
+                    showMesDevis();
+                    break;
+                case 'messages-artisan':
+                    showMessagesArtisan();
+                    break;
+                case 'profil-artisan':
+                    showProfilArtisan();
+                    break;
+                case 'documents-artisan':
+                    showDocumentsArtisan();
+                    break;
+                case 'calendrier-artisan':
+                    showCalendrierArtisan();
+                    break;
+                case 'finance-artisan':
+                    showFinanceArtisan();
+                    break;
+                case 'carte-artisan':
+                    showCarteArtisan();
+                    break;
+            }
+        }
+
+        // SECTION CLIENT
+        function showPublierProjet() {
+            const content = `
+                <h2>📝 Publier un nouveau projet</h2>
+                <div style="max-width: 600px;">
+                    <div class="form-group">
+                        <label>Titre du projet *</label>
+                        <input type="text" class="form-input" id="projet-titre" placeholder="Ex: Réparation fuite robinet cuisine">
+                    </div>
+                    <div class="form-group">
+                        <label>Type de travaux *</label>
+                        <select class="form-select" id="projet-type">
+                            <option value="">Choisir une catégorie</option>
+                            <option value="Plomberie">Plomberie</option>
+                            <option value="Électricité">Électricité</option>
+                            <option value="Menuiserie">Menuiserie</option>
+                            <option value="Peinture">Peinture</option>
+                            <option value="Carrelage">Carrelage</option>
+                            <option value="Jardinage">Jardinage</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ville *</label>
+                        <input type="text" class="form-input" id="projet-ville" placeholder="Ex: Paris, Lyon, Marseille...">
+                    </div>
+                    <div class="form-group">
+                        <label>Description détaillée *</label>
+                        <textarea class="form-textarea" id="projet-description" placeholder="Décrivez votre projet en détail : problème, matériaux souhaités, délais, budget approximatif..."></textarea>
+                    </div>
+
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 12px; margin: 25px 0; border-left: 4px solid #667eea;">
+                        <h3 style="margin-bottom: 15px; color: #333;">💰 Choisissez votre formule de publication :</h3>
+                        
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                            <button class="btn" onclick="publierProjet('standard')" style="flex: 1; min-width: 220px; max-width: 300px; padding: 12px 20px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 12px; font-weight: bold; transition: all 0.3s ease;">
+                                📝 Publication Standard<br><small style="font-size: 0.9em;">10€ TTC - Garantie 30 jours</small>
+                            </button>
+                            <button class="btn" onclick="publierProjet('express')" style="flex: 1; min-width: 220px; max-width: 300px; padding: 12px 20px; background: linear-gradient(135deg, #ff6600, #ff8c00); color: white; border: none; border-radius: 12px; font-weight: bold; transition: all 0.3s ease; position: relative;">
+                                <span style="position: absolute; top: -8px; right: -8px; background: #e74c3c; color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold;">NEW</span>
+                                ⚡ Devis Express<br><small style="font-size: 0.9em;">17,50€ TTC - Garanti 48h</small>
+                            </button>
+                        </div>
+
+                        <div class="pricing-info" style="text-align: center; font-size: 0.9em; color: #666; margin-top: 20px; padding: 15px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 10px; border-left: 4px solid #667eea;">
+                            <div style="margin-bottom: 10px;">
+                                <strong>📋 Standard (10€) :</strong> Remboursement intégral si aucun contact sous 30 jours
+                            </div>
+                            <div>
+                                <strong>⚡ Express (17,50€) :</strong> Devis garanti sous 48h sinon remboursement 7,50€ + retour en mode standard
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('content-area-client').innerHTML = content;
+        }
+
+        function publierProjet(typePublication = 'standard') {
+            const titre = document.getElementById('projet-titre')?.value?.trim();
+            const type = document.getElementById('projet-type')?.value;
+            const ville = document.getElementById('projet-ville')?.value?.trim();
+            const description = document.getElementById('projet-description')?.value?.trim();
+
+            if (!titre || !type || !ville || !description) {
+                showToast('❌ Veuillez remplir tous les champs obligatoires', 'error');
+                return;
+            }
+
+            const prix = typePublication === 'express' ? '17,50€' : '10€';
+            const garantie = typePublication === 'express' ? 
+                'Devis garanti sous 48h sinon remboursement de 7,50€ + retour en mode standard' : 
+                'Remboursement intégral si aucun artisan ne vous contacte sous 30 jours';
+            const reference = typePublication === 'express' ? 
+                `ACE-${Date.now().toString().slice(-6)}` : 
+                `AC-${Date.now().toString().slice(-6)}`;
+
+            const modalContent = `
+                <div style="text-align: center;">
+                    <div style="background: ${typePublication === 'express' ? 'linear-gradient(135deg, #ff6600, #ff8c00)' : 'linear-gradient(135deg, #667eea, #764ba2)'}; color: white; padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+                        <h3 style="margin: 0 0 10px 0;">${typePublication === 'express' ? '⚡ PUBLICATION EXPRESS' : '📝 PUBLICATION STANDARD'}</h3>
+                        <div style="font-size: 2em; font-weight: bold;">${prix} TTC</div>
+                        ${typePublication === 'express' ? '<div style="background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; margin-top: 10px; font-size: 0.9em;">🚀 PRIORITÉ MAXIMALE</div>' : ''}
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 20px; border-left: 4px solid ${typePublication === 'express' ? '#ff6600' : '#667eea'};">
+                        <h4 style="margin: 0 0 10px 0; color: #333;">📋 Récapitulatif de votre projet :</h4>
+                        <p><strong>Titre:</strong> ${titre}</p>
+                        <p><strong>Type:</strong> ${type}</p>
+                        <p><strong>Ville:</strong> ${ville}</p>
+                        <p><strong>Description:</strong> ${description.substring(0, 100)}${description.length > 100 ? '...' : ''}</p>
+                        <p><strong>Référence:</strong> ${reference}</p>
+                    </div>
+
+                    <div style="background: ${typePublication === 'express' ? 'rgba(255, 102, 0, 0.1)' : 'rgba(102, 126, 234, 0.1)'}; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                        <h4 style="margin: 0 0 10px 0; color: #333;">🛡️ Votre garantie :</h4>
+                        <p style="margin: 0; font-size: 0.95em;">${garantie}</p>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="btn" onclick="closeModal()" style="background: #6c757d; min-width: 120px;">
+                            Annuler
+                        </button>
+                        <button class="btn" onclick="confirmerPaiement('${typePublication}', '${reference}', '${titre}', '${type}', '${ville}', '${description}')" style="background: ${typePublication === 'express' ? 'linear-gradient(135deg, #ff6600, #ff8c00)' : 'linear-gradient(135deg, #667eea, #764ba2)'}; min-width: 120px;">
+                            💳 Payer ${prix}
+                        </button>
+                    </div>
+                </div>
+            `;
+            openModal(`💰 Confirmation de paiement`, modalContent, '600px');
+        }
+
+        function confirmerPaiement(typePublication, reference, titre, type, ville, description) {
+            showToast('💳 Traitement du paiement en cours...', 'info');
+            closeModal();
+            
+            setTimeout(() => {
+                const nouveauProjet = {
+                    id: Date.now(),
+                    reference: reference,
+                    titre: titre,
+                    type: type,
+                    ville: ville,
+                    description: description,
+                    statut: typePublication === 'express' ? 'EXPRESSE' : 'PUBLIÉE',
+                    typePublication: typePublication,
+                    prix: typePublication === 'express' ? '17,50€' : '10€',
+                    datePublication: new Date().toLocaleDateString(),
+                    dateExpiration: typePublication === 'express' ? 
+                        new Date(Date.now() + 2*24*60*60*1000).toLocaleDateString() :
+                        new Date(Date.now() + 30*24*60*60*1000).toLocaleDateString(),
+                    devisRecus: 0,
+                    vues: Math.floor(Math.random() * 15) + 1,
+                    priorite: typePublication === 'express'
+                };
+
+                if (!articonnectDB.projetsClients) {
+                    articonnectDB.projetsClients = [];
+                }
+                articonnectDB.projetsClients.unshift(nouveauProjet);
+
+                const projetsTotal = document.getElementById('client-projets-actifs');
+                if (projetsTotal) {
+                    projetsTotal.textContent = articonnectDB.projetsClients.length;
+                }
+
+                const successMessage = typePublication === 'express' ?
+                    `🚀 Projet publié en EXPRESS ! Votre demande "${nouveauProjet.titre}" est maintenant en priorité maximale. Référence: ${reference}` :
+                    `✅ Projet publié avec succès ! Votre demande "${nouveauProjet.titre}" est maintenant visible par tous les artisans. Référence: ${reference}`;
+
+                showToast(successMessage, 'success');
+
+                setTimeout(() => {
+                    showTab('historique-client', 'client');
+                }, 3000);
+            }, 2500);
+        }
+
+        function showHistoriqueClient() {
+            let projetsHtml = '';
+            
+            if (articonnectDB.projetsClients && articonnectDB.projetsClients.length > 0) {
+                projetsHtml = articonnectDB.projetsClients.map(projet => `
+                    <div class="projet-item">
+                        <div class="projet-header">
+                            <div class="projet-titre">${projet.titre}</div>
+                            <span class="statut-badge statut-${projet.statut.toLowerCase()}">${projet.statut}</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0;">
+                            <p><strong>Référence:</strong> ${projet.reference}</p>
+                            <p><strong>Type:</strong> ${projet.type}</p>
+                            <p><strong>Ville:</strong> ${projet.ville}</p>
+                            <p><strong>Publication:</strong> ${projet.typePublication.toUpperCase()}</p>
+                        </div>
+                        <p style="margin: 10px 0;"><strong>Description:</strong> ${projet.description}</p>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 15px;">
+                            <span style="color: #28a745;">📊 ${projet.devisRecus} devis reçus</span>
+                            <span style="color: #17a2b8;">👁️ ${projet.vues} vues</span>
+                            <span style="color: #fd7e14;">💰 ${projet.prix} TTC</span>
+                            <span style="color: #6c757d;">📅 Expire le ${projet.dateExpiration}</span>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <button class="btn" onclick="voirDevis(${projet.id})" style="margin-right: 10px; font-size: 0.9em; padding: 8px 16px;">📋 Voir devis</button>
+                            <button class="btn" onclick="contacterArtisan(${projet.id})" style="background: #28a745; font-size: 0.9em; padding: 8px 16px;">💬 Messages</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                projetsHtml = `
+                    <div style="text-align: center; padding: 40px; color: #666;">
+                        <p style="font-size: 1.2em; margin-bottom: 20px;">📝 Aucun projet publié pour le moment</p>
+                        <button class="btn" onclick="showTab('publier', 'client');">
+                            ➕ Publier votre premier projet
+                        </button>
+                    </div>
+                `;
+            }
+
+            const content = `
+                <h2>📊 Historique de vos projets</h2>
+                <div style="margin-bottom: 20px;">
+                    <button class="btn" onclick="showTab('publier', 'client');" style="background: #28a745;">
+                        ➕ Nouveau projet
+                    </button>
+                </div>
+                ${projetsHtml}
+            `;
+            document.getElementById('content-area-client').innerHTML = content;
+        }
+
+        function showMessagesClient() {
+            const content = `
+                <h2>💬 Messages</h2>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; height: 500px;">
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 15px;">
+                        <h4>Conversations</h4>
+                        <div style="margin-top: 15px;">
+                            <div onclick="ouvrirConversation('Pierre Martin')" style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; border-left: 4px solid #667eea;">
+                                <strong>Pierre Martin</strong> - Plombier<br>
+                                <small style="color: #666;">Concernant: Réparation fuite cuisine</small>
+                            </div>
+                            <div onclick="ouvrirConversation('Sophie Leroy')" style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; border-left: 4px solid #28a745;">
+                                <strong>Sophie Leroy</strong> - Électricienne<br>
+                                <small style="color: #666;">Concernant: Installation prises</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="conversation-area-client" style="background: #f8f9fa; border-radius: 10px; padding: 15px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        Sélectionnez une conversation pour commencer
+                    </div>
+                </div>
+            `;
+            document.getElementById('content-area-client').innerHTML = content;
+        }
+
+        function showProfilClient() {
+            const user = articonnectDB.currentUser.data;
+            const content = `
+                <h2>⚙️ Mon profil</h2>
+                <div style="max-width: 600px;">
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" class="form-input" value="${user.nom}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-input" value="${user.email}">
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" class="form-input" value="${user.phone}">
+                    </div>
+                    <div class="form-group">
+                        <label>Ville</label>
+                        <input type="text" class="form-input" value="${user.ville}">
+                    </div>
+                    <button class="btn" onclick="showToast('Profil mis à jour avec succès !', 'success')">
+                        💾 Sauvegarder
+                    </button>
+                </div>
+            `;
+            document.getElementById('content-area-client').innerHTML = content;
+        }
+        
+        function showDocumentsClient() {
+            const content = `
+                <h2>📂 Mes documents personnels</h2>
+                <p style="margin-bottom: 20px; color: #666;">Veuillez télécharger les documents requis pour valider votre compte.</p>
+                <div style="max-width: 600px;">
+                    <div class="form-group">
+                        <label>Pièce d'identité (Recto-verso)</label>
+                        <input type="file" class="form-input" id="doc-identite-client" accept=".pdf, .jpg, .png">
+                    </div>
+                    <div class="form-group">
+                        <label>Justificatif de domicile (moins de 3 mois)</label>
+                        <input type="file" class="form-input" id="doc-domicile-client" accept=".pdf, .jpg, .png">
+                    </div>
+                    <button class="btn" onclick="uploadDocuments('client')">
+                        📄 Envoyer les documents
+                    </button>
+                </div>
+            `;
+            document.getElementById('content-area-client').innerHTML = content;
+        }
+
+        function showAvisClient() {
+            const content = `
+                <h2>⭐ Mes avis</h2>
+                <p style="margin-bottom: 20px; color: #666;">Retrouvez ici les avis que vous avez laissés aux artisans.</p>
+                <div style="max-width: 800px;">
+                    <div class="projet-item">
+                        <div class="projet-header">
+                            <div class="projet-titre">Avis pour Pierre Martin (Plombier)</div>
+                            <span class="note-etoiles">★★★★★</span>
+                        </div>
+                        <p style="margin-top: 10px;">"Pierre a été très professionnel et le travail a été réalisé dans les délais. Je recommande fortement !"</p>
+                        <small style="color: #999;">Projet: Réparation fuite cuisine - Le 14/09/2025</small>
+                    </div>
+                    <div class="projet-item">
+                        <div class="projet-header">
+                            <div class="projet-titre">Avis pour Sophie Leroy (Électricienne)</div>
+                            <span class="note-etoiles">★★★★☆</span>
+                        </div>
+                        <p style="margin-top: 10px;">"Bonne communication, travail soigné. Un léger retard mais rien de grave."</p>
+                        <small style="color: #999;">Projet: Installation prises - Le 12/09/2025</small>
+                    </div>
+                </div>
+            `;
+            document.getElementById('content-area-client').innerHTML = content;
+        }
+
+        // SECTION ARTISAN
+        function showDemandesDisponibles() {
+            const demandesHtml = articonnectDB.demandesDisponibles.map(demande => `
+                <div class="demande-item">
+                    <div class="projet-header">
+                        <div class="projet-titre">${demande.titre}</div>
+                        <span class="statut-badge" style="background: #d1ecf1; color: #0c5460;">DISPONIBLE</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0;">
+                        <p><strong>Type:</strong> ${demande.type}</p>
+                        <p><strong>Ville:</strong> ${demande.ville}</p>
+                        <p><strong>Budget:</strong> ${demande.budget}</p>
+                        <p><strong>Client:</strong> ${demande.client}</p>
+                    </div>
+                    <p style="margin: 10px 0;"><strong>Description:</strong> ${demande.description}</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" onclick="envoyerDevis(${demande.id})" style="margin-right: 10px;">📋 Envoyer un devis</button>
+                        <button class="btn" onclick="contacterClient(${demande.id})" style="background: #28a745;">💬 Contacter</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const content = `
+                <h2>🔍 Demandes disponibles</h2>
+                <div style="margin-bottom: 20px; padding: 15px; background: #e3f2fd; border-radius: 10px; border-left: 4px solid #2196f3;">
+                    <p><strong>💡 Conseil:</strong> Répondez rapidement aux demandes pour maximiser vos chances d'être choisi !</p>
+                </div>
+                ${demandesHtml}
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+
+        function showMesDevis() {
+            const content = `
+                <h2>📋 Mes devis envoyés</h2>
+                <div class="demande-item">
+                    <div class="projet-header">
+                        <div class="projet-titre">Devis - Réparation fuite cuisine</div>
+                        <span class="statut-badge statut-acceptee">EN ATTENTE</span>
+                    </div>
+                    <p><strong>Client:</strong> Marie Dupont</p>
+                    <p><strong>Montant:</strong> 180€ TTC</p>
+                    <p><strong>Délai:</strong> 2 jours</p>
+                    <p><strong>Envoyé le:</strong> 13/09/2025</p>
+                    <div style="margin-top: 15px;">
+                        <button class="btn" onclick="showToast('Devis modifié avec succès!', 'success')">✏️ Modifier</button>
+                        <button class="btn" style="background: #28a745; margin-left: 10px;" onclick="ouvrirConversation('Marie Dupont')">💬 Messages</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+
+        function showMessagesArtisan() {
+            const content = `
+                <h2>💬 Messages</h2>
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; height: 500px;">
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 15px;">
+                        <h4>Conversations</h4>
+                        <div style="margin-top: 15px;">
+                            <div onclick="ouvrirConversation('Marie Dupont')" style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; border-left: 4px solid #667eea;">
+                                <strong>Marie Dupont</strong><br>
+                                <small style="color: #666;">Réparation fuite cuisine</small>
+                            </div>
+                            <div onclick="ouvrirConversation('Jean Durand')" style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; border-left: 4px solid #28a745;">
+                                <strong>Jean Durand</strong><br>
+                                <small style="color: #666;">Installation sanitaire</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="conversation-area-artisan" style="background: #f8f9fa; border-radius: 10px; padding: 15px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        Sélectionnez une conversation pour commencer
+                    </div>
+                </div>
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+
+        function showProfilArtisan() {
+            const user = articonnectDB.currentUser.data;
+            const avisArtisan = articonnectDB.avis.filter(a => a.cible === user.nom);
+            const noteMoyenne = (avisArtisan.reduce((sum, a) => sum + a.note, 0) / avisArtisan.length).toFixed(1);
+            
+            const avisHtml = avisArtisan.length > 0 ? avisArtisan.map(avis => `
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                    <strong>${avis.auteur}</strong> - <span class="note-etoiles">${'★'.repeat(avis.note)}<span style="color:#ddd;">${'★'.repeat(5 - avis.note)}</span></span>
+                    <p style="margin-top: 5px;">${avis.commentaire}</p>
+                </div>
+            `).join('') : '<p>Aucun avis pour le moment.</p>';
+
+            const content = `
+                <h2>⚙️ Mon profil artisan</h2>
+                <div style="max-width: 600px;">
+                    <div class="form-group">
+                        <label>Note moyenne</label>
+                        <div style="display:flex; align-items: center; gap: 10px;">
+                            <span class="note-etoiles">${'★'.repeat(Math.round(noteMoyenne))}<span style="color:#ddd;">${'★'.repeat(5 - Math.round(noteMoyenne))}</span></span>
+                            <span style="font-size: 1.2em; font-weight: bold; color: #333;">${noteMoyenne || 'N/A'}</span>
+                            <span class="note-etoiles-detail">(${avisArtisan.length} avis)</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nom / Entreprise</label>
+                        <input type="text" class="form-input" value="${user.nom}">
+                    </div>
+                    <div class="form-group">
+                        <label>Métier</label>
+                        <select class="form-select">
+                            <option value="${user.metier}">${user.metier}</option>
+                            <option value="Électricien">Électricien</option>
+                            <option value="Menuisier">Menuisier</option>
+                            <option value="Peintre">Peintre</option>
+                            <option value="Carreleur">Carreleur</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ville d'intervention</label>
+                        <input type="text" class="form-input" value="${user.ville}">
+                    </div>
+                    <div class="form-group">
+                        <label>Présentation</label>
+                        <textarea class="form-textarea" placeholder="Présentez votre expertise, vos spécialités..."></textarea>
+                    </div>
+                    <button class="btn" onclick="showToast('Profil mis à jour avec succès !', 'success')">
+                        💾 Sauvegarder
+                    </button>
+                    <h3 style="margin-top: 30px; margin-bottom: 15px;">Avis clients</h3>
+                    ${avisHtml}
+                </div>
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+
+        function showDocumentsArtisan() {
+            const content = `
+                <h2>📂 Mes documents professionnels</h2>
+                <p style="margin-bottom: 20px; color: #666;">Veuillez télécharger les documents requis pour activer votre compte artisan certifié.</p>
+                <div style="max-width: 600px;">
+                    <div class="form-group">
+                        <label>Extrait Kbis ou SIRET</label>
+                        <input type="file" class="form-input" id="doc-kbis" accept=".pdf, .jpg, .png">
+                    </div>
+                    <div class="form-group">
+                        <label>Attestation d'assurance professionnelle (RC Pro, décennale...)</label>
+                        <input type="file" class="form-input" id="doc-assurance" accept=".pdf, .jpg, .png">
+                    </div>
+                    <div class="form-group">
+                        <label>Pièce d'identité du gérant</label>
+                        <input type="file" class="form-input" id="doc-identite-artisan" accept=".pdf, .jpg, .png">
+                    </div>
+                    <div class="form-group">
+                        <label>Justificatif de domicile du gérant (moins de 3 mois)</label>
+                        <input type="file" class="form-input" id="doc-domicile-artisan" accept=".pdf, .jpg, .png">
+                    </div>
+                    <button class="btn" onclick="uploadDocuments('artisan')">
+                        📄 Envoyer les documents
+                    </button>
+                </div>
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+
+        function showCalendrierArtisan() {
+            const content = `
+                <h2>🗓️ Mon calendrier</h2>
+                <p style="margin-bottom: 20px; color: #666;">Gérez vos disponibilités et vos rendez-vous.</p>
+                <div style="background: #f0f0f0; border: 1px solid #ccc; border-radius: 10px; padding: 20px; text-align: center;">
+                    <h3 style="color: #666;">[Calendrier interactif simulé]</h3>
+                    <p style="margin: 10px 0;">Projet 'Installation salle de bain' le 25/09</p>
+                    <p style="margin: 10px 0;">Devis 'Peinture chambre enfant' le 20/09</p>
+                    <button class="btn" onclick="showToast('Fonctionnalité complète requiert une base de données.', 'info')" style="background: #6c757d; font-size: 0.9em; padding: 8px 16px; margin-top: 15px;">
+                        Ajouter une disponibilité
+                    </button>
+                </div>
+                <div style="margin-top: 20px;">
+                    <p><strong>💡 À noter :</strong> Pour une gestion complète et synchronisée, cette fonctionnalité nécessite une intégration avec un serveur et une base de données.</p>
+                </div>
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+
+        function showFinanceArtisan() {
+            const content = `
+                <h2>💰 Tableau de bord financier</h2>
+                <p style="margin-bottom: 20px; color: #666;">Suivez vos revenus, vos devis et vos dépenses.</p>
+                <div class="stats-grid">
+                    <div class="card" style="background: #e6f9e6; border-left: 4px solid #28a745;">
+                        <h3>+1500€</h3>
+                        <p>Revenus du mois</p>
+                    </div>
+                    <div class="card" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+                        <h3>4</h3>
+                        <p>Devis en attente</p>
+                    </div>
+                    <div class="card" style="background: #d1ecf1; border-left: 4px solid #17a2b8;">
+                        <h3>2</h3>
+                        <p>Projets terminés</p>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <h3>Dernières transactions</h3>
+                    <ul style="list-style-type: none; padding: 0;">
+                        <li style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                            <strong>Facture #FAC-01</strong> - Réparation robinet<br>
+                            <small style="color: #28a745;">+ 180€ - Payé le 13/09/2025</small>
+                        </li>
+                        <li style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                            <strong>Facture #FAC-02</strong> - Installation sdb<br>
+                            <small style="color: #28a745;">+ 1300€ - Payé le 05/09/2025</small>
+                        </li>
+                    </ul>
+                </div>
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+
+        function showCarteArtisan() {
+            const content = `
+                <h2>🗺️ Projets près de chez vous</h2>
+                <p style="margin-bottom: 20px; color: #666;">Visualisez les demandes de projets sur une carte.</p>
+                <div style="background: #ddd; border: 1px solid #ccc; border-radius: 10px; height: 500px; display: flex; align-items: center; justify-content: center; font-size: 1.5em; color: #888;">
+                    [Carte interactive simulée]
+                </div>
+                <p style="margin-top: 20px; text-align: center; color: #666;">
+                    Affichage des projets autour de votre ville (${articonnectDB.currentUser.data.ville})
+                </p>
+            `;
+            document.getElementById('content-area-artisan').innerHTML = content;
+        }
+        
+        // FONCTIONS UTILITAIRES
+        function openModal(title, content, width = '500px') {
+            const modal = document.getElementById('modal');
+            const modalContent = document.querySelector('.modal-content');
+            modalContent.style.maxWidth = width;
+            document.getElementById('modal-body').innerHTML = `
+                <h2 style="margin-bottom: 20px; color: #333;">${title}</h2>
+                ${content}
+            `;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            if (toast) { // Vérifier si l'élément toast existe
+                toast.textContent = message;
+                toast.className = `toast show ${type}`;
+                
+                setTimeout(() => {
+                    toast.className = 'toast';
+                }, 4000);
+            } else {
+                console.warn("Toast element not found.");
+            }
+        }
+
+        function envoyerDevis(demandeId) {
+            const demande = articonnectDB.demandesDisponibles.find(d => d.id === demandeId);
+            const content = `
+                <div>
+                    <h4 style="margin-bottom: 10px;">Devis pour : ${demande.titre}</h4>
+                    <div class="form-group">
+                        <label>Montant du devis (€ TTC)</label>
+                        <input type="number" class="form-input" placeholder="Ex: 250" id="devis-montant">
+                    </div>
+                    <div class="form-group">
+                        <label>Délai d'intervention</label>
+                        <select class="form-select" id="devis-delai">
+                            <option value="1 jour">Dans les 24h</option>
+                            <option value="2-3 jours">2-3 jours</option>
+                            <option value="1 semaine">Une semaine</option>
+                            <option value="flexible">À convenir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description détaillée</label>
+                        <textarea class="form-textarea" placeholder="Détaillez votre proposition, les matériaux inclus..." id="devis-description"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 10px; justify-content: center;">
+                        <button class="btn" onclick="closeModal()" style="background: #6c757d;">Annuler</button>
+                        <button class="btn" onclick="confirmerDevis(${demandeId})">📋 Envoyer le devis</button>
+                    </div>
+                </div>
+            `;
+            openModal('📋 Nouveau devis', content, '600px');
+        }
+
+        function confirmerDevis(demandeId) {
+            const montant = document.getElementById('devis-montant').value;
+            const delai = document.getElementById('devis-delai').value;
+            
+            if (!montant) {
+                showToast('Veuillez indiquer un montant', 'error');
+                return;
+            }
+            
+            closeModal();
+            showToast('🚀 Devis envoyé avec succès ! Le client sera notifié.', 'success');
+        }
+        
+        function uploadDocuments(userType) {
+            let filesSelected = false;
+            if (userType === 'client') {
+                if (document.getElementById('doc-identite-client').files.length > 0 || document.getElementById('doc-domicile-client').files.length > 0) {
+                    filesSelected = true;
+                }
+            } else {
+                if (document.getElementById('doc-kbis').files.length > 0 || document.getElementById('doc-assurance').files.length > 0 || document.getElementById('doc-identite-artisan').files.length > 0 || document.getElementById('doc-domicile-artisan').files.length > 0) {
+                    filesSelected = true;
+                }
+            }
+
+            if (filesSelected) {
+                showToast('✅ Documents envoyés avec succès ! Ils sont en cours de vérification.', 'success');
+            } else {
+                showToast('❌ Veuillez sélectionner au moins un fichier à envoyer.', 'error');
+            }
+        }
+
+        function ouvrirConversation(nom) {
+            const isArtisan = articonnectDB.currentUser?.type === 'artisan';
+            const targetArea = isArtisan ? 'conversation-area-artisan' : 'conversation-area-client';
+            
+            const content = `
+                <div style="height: 100%; display: flex; flex-direction: column;">
+                    <div style="background: white; padding: 15px; border-radius: 10px 10px 0 0; border-bottom: 1px solid #e9ecef;">
+                        <h4 style="margin: 0;">💬 Conversation avec ${nom}</h4>
+                        <small style="color: #666;">En ligne</small>
+                    </div>
+                    <div id="messages-area" style="flex: 1; padding: 15px; overflow-y: auto; background: white;">
+                        <div style="margin-bottom: 15px;">
+                            <div style="background: #e9ecef; padding: 10px; border-radius: 10px; display: inline-block; margin-bottom: 5px;">
+                                Bonjour ! ${isArtisan ? 'J\'ai bien reçu votre demande.' : 'Pourriez-vous me faire un devis ?'}
+                            </div>
+                            <br><small style="color: #999;">Hier 14:30</small>
+                        </div>
+                        <div style="margin-bottom: 15px; text-align: right;">
+                            <div style="background: #667eea; color: white; padding: 10px; border-radius: 10px; display: inline-block; margin-bottom: 5px;">
+                                ${isArtisan ? 'Je vous réponds rapidement.' : 'Parfait ! 9h ça me va très bien.'}
+                            </div>
+                            <br><small style="color: #999;">Hier 14:45</small>
+                        </div>
+                    </div>
+                    <div style="padding: 15px; border-top: 1px solid #e9ecef; background: white; border-radius: 0 0 10px 10px;">
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="message-input" placeholder="Tapez votre message..." style="flex: 1; padding: 10px; border: 1px solid #e9ecef; border-radius: 20px;">
+                            <button class="btn" onclick="envoyerMessage()" style="padding: 10px 20px;">Envoyer</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById(targetArea).innerHTML = content;
+        }
+
+        function envoyerMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                const messagesArea = document.getElementById('messages-area');
+                const now = new Date();
+                const temps = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.style.cssText = 'margin-bottom: 15px; text-align: right;';
+                messageDiv.innerHTML = `
+                    <div style="background: #667eea; color: white; padding: 10px; border-radius: 10px; display: inline-block; margin-bottom: 5px; max-width: 70%;">
+                        ${message}
+                    </div>
+                    <br><small style="color: #999;">Aujourd'hui ${temps}</small>
+                `;
+                messagesArea.appendChild(messageDiv);
+                input.value = '';
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+                
+                showToast('Message envoyé !', 'success');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'Enter' && e.target.id === 'message-input') envoyerMessage();
+            });
+            // Assurez-vous que la page d'accueil est affichée au chargement initial
+            showPage('home-page'); 
+            setTimeout(() => {
+                showToast('Bienvenue sur Arti\'Connect ! 👋');
+            }, 1500);
+        });
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
